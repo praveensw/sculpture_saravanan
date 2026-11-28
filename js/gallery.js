@@ -28,7 +28,7 @@
     lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Project image viewer');
     lb.innerHTML = '<button class="lb-close" aria-label="Close viewer">✕</button><div class="lb-inner">' +
       '<div class="lb-stage"><button class="lb-btn lb-prev" aria-label="Previous image">‹</button><img alt=""><button class="lb-btn lb-next" aria-label="Next image">›</button></div>' +
-      '<div class="lb-caption"><h3></h3><div class="g-meta"></div><p></p><div class="lb-count" aria-live="polite"></div></div></div>';
+      '<div class="lb-caption"><h3></h3><div class="g-meta"></div><p></p><a class="lb-cta" href="enquiry.html">Enquire about this type of work →</a><div class="lb-count" aria-live="polite"></div></div></div>';
     document.body.appendChild(lb);
     lb.querySelector('.lb-close').addEventListener('click', closeLb);
     lb.querySelector('.lb-prev').addEventListener('click', function () { step(-1); });
@@ -57,6 +57,7 @@
     lb.querySelector('h3').textContent = p.title;
     lb.querySelector('.g-meta').textContent = catLabel(p.category) + ' · ' + p.location;
     lb.querySelector('p').textContent = p.description + (p.placeholder ? ' (Placeholder image – to be replaced.)' : '');
+    lb.querySelector('.lb-cta').href = 'enquiry.html?category=' + encodeURIComponent(p.category);
     lb.querySelector('.lb-count').textContent = 'Image ' + (state.idx + 1) + ' of ' + p.images.length;
     var multi = p.images.length > 1;
     lb.querySelector('.lb-prev').hidden = !multi; lb.querySelector('.lb-next').hidden = !multi;

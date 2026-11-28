@@ -20,37 +20,55 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What information should I share to get a quotation?", "acceptedAnswer": {"@type": "Answer", "text": "Tell us the type of sculpture or work, approximate dimensions, quantity, project location and the date you need it by. Reference photos or drawings help a lot. We confirm the remaining details during requirement collection."}}, {"@type": "Question", "name": "Can you make sculptures from my reference images or drawings?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We work from your reference images, drawings and dimensions, and prepare the design for your approval before production begins."}}, {"@type": "Question", "name": "Do I approve the design before work starts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Design and reference approval is a step in our process, and the quotation is prepared against the approved design."}}, {"@type": "Question", "name": "How is the cost decided?", "acceptedAnswer": {"@type": "Answer", "text": "The quotation is based on the approved design, the size and quantity of the work, and installation requirements. Send an enquiry and we will guide you through the estimate."}}, {"@type": "Question", "name": "Do you transport and install the sculptures?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Transportation and on-site installation are part of our process, followed by project handover."}}, {"@type": "Question", "name": "Who do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "Temple committees, contractors, architects and individual customers."}}, {"@type": "Question", "name": "Can I enquire on WhatsApp instead of filling the form?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the WhatsApp button on any page, or finish the enquiry form and send it to us on WhatsApp with the details already filled in."}}]}</script>
 </head>
 <body data-page="enquiry">
 <div id="site-header"></div>
 <main id="main">
 <section class="page-hero"><div class="container">
 <p class="breadcrumb"><a href="index.html">Home</a> / Enquiry</p>
-<h1>Custom Project Enquiry</h1><p>Tell us about your temple sculpture requirement.</p></div></section>
-<section class="section"><div class="container" style="max-width:900px"><div class="form-card reveal"><form id="enquiryForm" data-form="project-enquiry" data-success="enquirySuccess" novalidate>
+<h1>Custom Project Enquiry</h1><p>Tell us about your temple sculpture requirement – it takes about two minutes.</p></div></section>
+<section class="section"><div class="container enq-layout"><div class="form-card reveal"><form id="enquiryForm" data-form="project-enquiry" data-success="enquirySuccess" data-steps novalidate>
+<div class="draft-note" id="draftNote" role="status"><span>We restored your unfinished enquiry (saved only on this device).</span><button type="button" id="clearDraft">Start fresh</button></div>
+<ol class="steps" id="stepper" aria-label="Form progress"><li>Your details</li><li>Your project</li><li>Details &amp; photos</li></ol>
+<fieldset class="step" data-step="1"><legend>Your details</legend><p class="step-sub">So we know who to reply to.</p>
 <div class="form-grid">
 <div class="field"><label for="name">Customer Name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" type="text" required aria-describedby="name-err" autocomplete="name"><div class="error" id="name-err" role="alert"></div></div>
 <div class="field"><label for="mobile">Mobile Number <span class="req" aria-hidden="true">*</span></label><input id="mobile" name="mobile" type="tel" required aria-describedby="mobile-err" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number"><div class="error" id="mobile-err" role="alert"></div></div>
-<div class="field"><label for="email">Email Address <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" required aria-describedby="email-err" autocomplete="email"><div class="error" id="email-err" role="alert"></div></div>
+<div class="field full"><label for="email">Email Address <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" required aria-describedby="email-err" autocomplete="email"><div class="error" id="email-err" role="alert"></div></div>
+</div></fieldset>
+<fieldset class="step" data-step="2"><legend>Your project</legend><p class="step-sub">Tell us what you need and where.</p>
+<div class="form-grid">
 <div class="field"><label for="project">Temple / Project Name <span class="req" aria-hidden="true">*</span></label><input id="project" name="project" type="text" required aria-describedby="project-err" ><div class="error" id="project-err" role="alert"></div></div>
 <div class="field"><label for="category">Sculpture Category <span class="req" aria-hidden="true">*</span></label><select id="category" name="category" required aria-describedby="category-err"><option value="">Select a category</option><option value="deity">Deity Sculptures</option><option value="gopuram">Gopuram Works</option><option value="pillar">Pillar Sculptures</option><option value="mandapam">Mandapam Works</option><option value="architecture">Temple Architecture</option><option value="decorative">Decorative Sculptures</option><option value="completed">Complete Temple Project</option><option value="restoration">Restoration / Renovation</option><option value="other">Other</option></select><div class="error" id="category-err" role="alert"></div></div>
 <div class="field"><label for="location">Project Location <span class="req" aria-hidden="true">*</span></label><input id="location" name="location" type="text" required aria-describedby="location-err" placeholder="Town, District"><div class="error" id="location-err" role="alert"></div></div>
 <div class="field"><label for="dimensions">Approximate Dimensions</label><input id="dimensions" name="dimensions" type="text" aria-describedby="dimensions-err" placeholder="e.g. height 6 ft"><div class="hint">Height / width / depth, if known.</div><div class="error" id="dimensions-err" role="alert"></div></div>
 <div class="field"><label for="quantity">Required Quantity</label><input id="quantity" name="quantity" type="number" aria-describedby="quantity-err" min="1" inputmode="numeric"><div class="error" id="quantity-err" role="alert"></div></div>
 <div class="field"><label for="completion">Expected Completion Date</label><input id="completion" name="completion" type="date" aria-describedby="completion-err" ><div class="error" id="completion-err" role="alert"></div></div>
-<div class="field full"><label for="images">Reference Images</label><input id="images" name="images" type="file" accept="image/*" multiple aria-describedby="images-err"><div class="hint">Up to 5 images, 5 MB each (optional).</div><div class="file-list" aria-live="polite"></div><div class="error" id="images-err" role="alert"></div></div>
+</div></fieldset>
+<fieldset class="step" data-step="3"><legend>Details and references</legend><p class="step-sub">Photos and a few lines help us give an accurate quotation.</p>
+<div class="form-grid">
 <div class="field full"><label for="description">Project Description <span class="req" aria-hidden="true">*</span></label><textarea id="description" name="description" required aria-describedby="description-err" placeholder="Describe the work, style, finish and any special requirements"></textarea><div class="error" id="description-err" role="alert"></div></div>
+<div class="field full"><label for="images">Reference Images</label><input id="images" name="images" type="file" accept="image/*" multiple aria-describedby="images-err"><div class="hint">Up to 5 images, 5 MB each (optional).</div><div class="file-list" aria-live="polite"></div><div class="error" id="images-err" role="alert"></div></div>
 <div class="hp" aria-hidden="true"><label for="website_hp">Leave this empty</label><input id="website_hp" name="website_hp" type="text" tabindex="-1" autocomplete="off"></div>
-</div>
+</div></fieldset>
 <p class="hint"><span class="req">*</span> Required fields</p>
-<div class="form-actions"><button class="btn btn--maroon" type="submit">Submit Enquiry</button></div>
+<div class="form-actions"><button class="btn btn--outline-dark" type="button" data-prev hidden>← Back</button><span class="spacer"></span><button class="btn btn--maroon" type="button" data-next>Next →</button><button class="btn btn--gold" type="submit" data-submit>Submit Enquiry</button></div>
 </form>
 <div class="form-success" id="enquirySuccess" role="status">
 <h3>Thank you – your enquiry is ready</h3>
 <p data-note></p>
 <div class="form-actions"><a class="btn btn--wa" data-wa href="enquiry.html">Send on WhatsApp</a><button class="btn btn--outline-dark" type="button" data-again>Submit another enquiry</button></div>
-</div></div></div></section>
-
+</div></div><aside class="enq-aside reveal" aria-label="Before you start">
+<div class="card"><h3>Keep these ready</h3>
+<ul class="checklist"><li>Temple or project name and location</li><li>Type of sculpture or work</li><li>Approximate size and quantity</li><li>Reference photos or drawings</li><li>The date you need it by</li></ul>
+<p style="font-size:.92rem;color:var(--brown-soft)">Not sure about any detail? Leave it blank – we will confirm it with you.</p></div>
+<div class="card" style="margin-top:1rem"><h3>Prefer to talk?</h3>
+<p style="font-size:.95rem">Message us directly and attach your photos in the chat.</p>
+<a class="btn btn--wa" data-wa-link="Hello, I would like to enquire about temple sculpture works." href="contact.html" style="width:100%">WhatsApp Us</a>
+<a class="btn btn--outline-dark" data-tel-link href="contact.html" style="width:100%;margin-top:.6rem">Call Us</a></div>
+</aside></div></section>
+<section class="section section--sand"><div class="container"><div class="section-head reveal"><span class="eyebrow">Good to know</span><h2>Frequently Asked Questions</h2><div class="ornament" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div></div><div class="faq reveal"><details><summary>What information should I share to get a quotation?</summary><div class="answer"><p>Tell us the type of sculpture or work, approximate dimensions, quantity, project location and the date you need it by. Reference photos or drawings help a lot. We confirm the remaining details during requirement collection.</p></div></details><details><summary>Can you make sculptures from my reference images or drawings?</summary><div class="answer"><p>Yes. We work from your reference images, drawings and dimensions, and prepare the design for your approval before production begins.</p></div></details><details><summary>Do I approve the design before work starts?</summary><div class="answer"><p>Yes. Design and reference approval is a step in our process, and the quotation is prepared against the approved design.</p></div></details><details><summary>How is the cost decided?</summary><div class="answer"><p>The quotation is based on the approved design, the size and quantity of the work, and installation requirements. Send an enquiry and we will guide you through the estimate.</p></div></details><details><summary>Do you transport and install the sculptures?</summary><div class="answer"><p>Yes. Transportation and on-site installation are part of our process, followed by project handover.</p></div></details><details><summary>Who do you work with?</summary><div class="answer"><p>Temple committees, contractors, architects and individual customers.</p></div></details><details><summary>Can I enquire on WhatsApp instead of filling the form?</summary><div class="answer"><p>Yes. Use the WhatsApp button on any page, or finish the enquiry form and send it to us on WhatsApp with the details already filled in.</p></div></details></div></div></section>
 </main>
 <div id="site-footer"></div>
 <script src="js/config.js"></script>

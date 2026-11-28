@@ -131,11 +131,47 @@
     if (note) { var h = new Image(); h.onload = function () { note.remove(); }; h.src = 'images/photos/hero.jpg'; }
   }
 
+  /** Phone-only bottom action bar: Call / WhatsApp / Quote. Hidden while typing so it never covers the keyboard. */
+  function renderMobileBar() {
+    var bar = document.createElement('nav');
+    bar.className = 'mobile-bar'; bar.setAttribute('aria-label', 'Quick contact');
+    var call = S.isConfigured ? 'tel:' + C.phoneTel : 'contact.html';
+    bar.innerHTML =
+      '<a href="' + call + '">' + ICONS.phone + '<span>Call</span></a>' +
+      '<a href="' + waLink('Hello, I would like to enquire about temple sculpture works.') + '"' + (S.isConfigured ? ' target="_blank" rel="noopener"' : '') + '>' + ICONS.chat + '<span>WhatsApp</span></a>' +
+      '<a class="primary" href="enquiry.html">' + ICONS.design + '<span>Get a Quote</span></a>';
+    document.body.appendChild(bar);
+    document.body.classList.add('has-mobile-bar');
+    document.addEventListener('focusin', function (e) { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) bar.classList.add('away'); });
+    document.addEventListener('focusout', function () { bar.classList.remove('away'); });
+  }
+
+  /** Reading-progress bar + back-to-top button. */
+  function renderScrollHelpers() {
+    var pr = document.createElement('div'); pr.className = 'read-progress'; pr.setAttribute('aria-hidden', 'true'); document.body.appendChild(pr);
+    var up = document.createElement('button'); up.type = 'button'; up.className = 'to-top'; up.setAttribute('aria-label', 'Back to top'); up.innerHTML = '↑'; document.body.appendChild(up);
+    up.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    var tick = false;
+    function update() {
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight, y = window.scrollY;
+      pr.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      up.classList.toggle('show', y > 700); tick = false;
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     upgradePhotos();
-    renderHeader(); renderFooter(); renderWhatsApp(); renderStructuredData();
+    renderHeader(); renderFooter(); renderWhatsApp(); renderMobileBar(); renderScrollHelpers(); renderStructuredData();
     // Fill icon placeholders: <span class="icon" data-icon="deity"></span>
     document.querySelectorAll('[data-icon]').forEach(function (el) { el.innerHTML = ICONS[el.getAttribute('data-icon')] || ''; });
+    // Contact shortcuts: <a data-wa-link="message"> and <a data-tel-link>
+    document.querySelectorAll('[data-wa-link]').forEach(function (a) {
+      a.href = waLink(a.getAttribute('data-wa-link'));
+      if (S.isConfigured) { a.target = '_blank'; a.rel = 'noopener'; }
+    });
+    document.querySelectorAll('[data-tel-link]').forEach(function (a) { if (S.isConfigured) a.href = 'tel:' + C.phoneTel; });
     // Fill business text: <span data-site="businessName"></span>, data-site="contact.phoneDisplay"
     document.querySelectorAll('[data-site]').forEach(function (el) {
       var v = el.getAttribute('data-site').split('.').reduce(function (o, k) { return o && o[k]; }, S);

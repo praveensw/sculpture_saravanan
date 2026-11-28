@@ -108,7 +108,16 @@ A realistic-style, interactive South Indian temple compound built with Three.js 
 - To show a real 3D model of your own sculpture later (a `.glb` file), add `GLTFLoader.js` from the same Three.js version (r128) to `js/vendor/` and load it in `temple3d.js`.
 - Performance: geometry is merged into a few draw calls, pixel ratio is capped on phones, rendering pauses when off-screen or the tab is hidden, reduced-motion is respected, and a friendly fallback shows if WebGL is unavailable.
 
-## 11. Future expansion (not built yet, by design)
+## 12. Visitor-experience features (already built in)
+
+- **Phone action bar** – a sticky Call / WhatsApp / Get a Quote bar on phones (it slides away while a visitor types so it never covers the keyboard). Call uses the number in `js/config.js`.
+- **3-step enquiry form** – Your details → Your project → Details and photos, with per-step validation, a progress indicator, Enter-to-continue, and a "Keep these ready" checklist beside it. Unfinished enquiries are **saved on the visitor's own device only** (never sent anywhere) and restored if they come back; a "Start fresh" link clears it.
+- **FAQ** – generic, fact-safe answers on the Services and Enquiry pages (with FAQ structured data for search). Edit the `FAQS` list in your page generator or the HTML directly; only keep answers that are true for your business.
+- **Gallery** – every project viewer has an "Enquire about this type of work" link that opens the enquiry form with the category pre-selected.
+- **Reading helpers** – scroll-progress bar, back-to-top button, "scroll" cue on the hero, a plain-fact trust strip, fonts that never block the page, larger tap targets on touch screens, and a friendly 404 page (`404.html`; set it as your host's error page).
+- **Accessibility** – skip link, keyboard-operable menu, stepper (`aria-current`), form errors announced, visible focus, and reduced-motion support.
+
+## 13. Future expansion (not built yet, by design)
 
 The following are intentionally **not** in this release (no dead buttons): admin dashboard, dynamic portfolio management, enquiry management, quotation generation, customer login, order tracking, production, inventory, labour and expense/financial modules.
 
